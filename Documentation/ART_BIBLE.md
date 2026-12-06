@@ -167,3 +167,14 @@ Do not impose one polygon budget on every asset. Set budgets by asset class and 
 ## 18. Art acceptance gates
 
 Approve an asset only when it matches the art direction, has correct scale and materials, works with its rig/animations, has valid import settings, performs acceptably on target hardware, has documented provenance/license and has been reviewed inside the game environment.
+
+
+## 19. Origin-based character identity
+
+Story origins influence starting presentation without creating six unrelated character rigs. Use the modular character system to compose compatible clothing, accessories, hairstyles and materials for the player's town and family background.
+
+Visual identity may include locally appropriate woven fabrics, garment silhouettes, headwear, beads, leather containers, craft tools and status markers. Royal, merchant, artisan, farming and military households should be distinguishable through researched clothing and props, not only color changes.
+
+For historically inspired kingdoms, cultural references must be researched and recorded with provenance. Do not assume that every protective pouch contains a blade, medicine or another specific object. Distinguish documented historical items, plausible artistic interpretation and fictional game accessories in the asset metadata. Avoid presenting invented customs as historical fact.
+
+Origin outfits must support the same rig, animation set, camera presentation and mobile performance standards as other player clothing. Use modular meshes and material variants where practical; profile cloth simulation and use lightweight alternatives on lower device profiles.
