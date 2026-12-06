@@ -28,6 +28,7 @@ The production baseline is maintained in `Documentation/`:
 - [Technical Architecture Document](Documentation/TAD.md)
 - [Art Production Bible](Documentation/ART_BIBLE.md)
 - [Engineering Execution Pack](Documentation/EXECUTION_PACK.md)
+- [Story System Design](Documentation/STORY_SYSTEM_DESIGN.md)
 
 ## Current status
 
