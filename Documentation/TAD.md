@@ -173,3 +173,46 @@ Validate save data, handle interrupted writes, prevent duplicate result applicat
 - Saves survive application restarts.
 - Modules can be tested without loading the entire game.
 - Android performance can be measured through repeatable profiling.
+
+
+## 18. Story system architecture
+
+Add a **Story** feature module. It owns origin composition, narrative progression, dialogue state, mission lifecycle, story flags, choice records and journal presentation. It does not own character simulation, economy, inventory, settlement state, diplomacy, politics or battle rules.
+
+Suggested module boundaries:
+- **Origin:** Selects town origin and family background and creates validated starting-state requests.
+- **Narrative:** Tracks chapters, story flags, decisions and outcome definitions.
+- **Quest:** Tracks mission lifecycle, objectives and completion.
+- **Dialogue:** Evaluates conversation nodes and player choices.
+- **Journal:** Presents mission and story history.
+- **Persistence integration:** Serializes story runtime state through the existing Persistence module.
+
+### Content and runtime separation
+
+Use ScriptableObjects or validated content assets for immutable definitions such as OriginDefinition, FamilyBackgroundDefinition, StoryChapterDefinition, MissionDefinition, DialogueGraphDefinition, StoryConditionDefinition and StoryOutcomeDefinition.
+
+Use serializable runtime/domain data for the player's selected origin, active and completed missions, choices, story flags, relationship references, reputation, NPC narrative states and applied outcome IDs. Never store mutable campaign state in shared ScriptableObjects.
+
+### Module contracts
+
+Story issues validated commands to owning modules for requested changes, such as relationship updates, inventory rewards, reputation changes or settlement effects. It listens to typed events for facts that have occurred. Do not allow Story to directly mutate another module's domain state or use a global event bus as a substitute for ownership.
+
+Important outcomes must have stable IDs and idempotency protection. Applying a story outcome after reload or retry must not duplicate rewards or state changes.
+
+### World streaming integration
+
+Story state and mission progress are independent of loaded scene objects. A region may unload without deleting NPC identity, dialogue history, mission state or narrative flags. On region activation, presentation is reconstructed from authoritative world and story state.
+
+### Save integration
+
+Extend the versioned campaign save with origin/background IDs, chapter and mission state, choices, story flags, relationship references, relevant NPC narrative state, reputation and applied outcome IDs. Validate references and migrate older saves safely.
+
+### Testing
+
+Unit tests: origin composition, condition evaluation, dialogue choice evaluation, mission transitions, outcome idempotency and save validation.
+
+Integration tests: origin-to-character creation, dialogue-to-relationship command, mission-to-world event, story state across region unload/reload and story save/load.
+
+Play/device tests: Android dialogue input, subtitles, journal navigation, interrupted sessions and long-session stability.
+
+See [Story System Design](STORY_SYSTEM_DESIGN.md) for the complete narrative and implementation specification.
