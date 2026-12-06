@@ -217,3 +217,22 @@ A coherent single-player experience with an explorable continent, functioning ki
 ## 19. Success criteria
 
 The player can explore, recruit and move armies, enter and complete battles, switch camera perspectives, see AI kingdoms operate, apply battle results to the campaign and save/restore the same persistent world reliably on supported Android devices.
+
+
+## 20. Origin-based story mode
+
+Empire includes a persistent, branching story mode. The player begins as a young adult with an established birthplace, family context and early relationships. Childhood gameplay is not required.
+
+The player's starting town and family background are separate choices. Initial town archetypes include agricultural, trading, royal, crafting, military and ordinary household settlements. The first playable story slice implements agricultural, trading and royal towns. Family backgrounds include farming, merchant, crafting, military, noble and ordinary households. Backgrounds provide contextual relationships, knowledge and starting opportunities but never lock the player into a career.
+
+The working campaign title is **The Making of a Name**, structured into six broad chapters: Where You Come From, Finding Your Place, Beyond Your Town, A Changing Kingdom, The Weight of Influence and Your Own Legacy. Chapters support optional missions and alternate paths rather than forcing a single linear route.
+
+Player paths include military service, commerce, craftsmanship, local leadership, political influence, exploration and family/community life. These paths can overlap and use existing gameplay systems.
+
+The story has personal, regional and kingdom layers. Important NPCs retain stable identities and relationships. Relationship dimensions include trust, respect, affection, fear and obligation. Choices can have immediate, long-term or world-level consequences. Important choices and outcomes are recorded persistently and applied exactly once.
+
+Missions use the actual streamed world and existing NPC, economy, character, kingdom and military systems. Story state remains valid when visual regions unload. Completing the main story does not end sandbox play.
+
+The first playable story slice targets one kingdom, three distinct starting towns, three family backgrounds, three opening storylines, approximately 9–12 important NPCs, one initial chapter, 6–9 missions, 10–15 dialogue scenes and three major decision points. This is a focused vertical slice; it does not expand the original core combat feasibility target automatically.
+
+See [Story System Design](STORY_SYSTEM_DESIGN.md) for narrative, data, integration, persistence and acceptance requirements.
