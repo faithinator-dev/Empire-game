@@ -231,3 +231,71 @@ Changes to core architecture, simulation model, save schema, world streaming, ar
 Build the smallest complete version of the actual game, not a collection of unrelated demonstrations.
 
 The first engineering milestone is to prove that the world, player, armies, battle and campaign state work together reliably—not to create the largest possible army.
+
+
+## 12. Story system implementation track
+
+The origin-based story system is a first-class feature track and should be developed alongside character, NPC, world and campaign foundations.
+
+### ST0 — Narrative and data contracts
+- Approve origin, family background, chapter, mission, dialogue, condition and outcome schemas.
+- Define stable ID conventions and content validation.
+- Define ownership contracts with Characters, Economy, World, Kingdoms and Persistence.
+
+Acceptance: schemas are documented, content can be validated and no story content owns another module's state.
+
+### ST1 — Origin and character-start integration
+- Implement young-adult character start.
+- Add independent town-origin and family-background selection.
+- Create validated starting-state composition.
+- Connect origin to starting clothing, contacts and introductory context.
+
+Acceptance: all three initial town archetypes and three initial family backgrounds can be composed without hard-coded career restrictions.
+
+### ST2 — Dialogue and narrative state
+- Implement dialogue graphs, choice evaluation, story flags and decision records.
+- Add touch-friendly dialogue presentation and subtitles.
+
+Acceptance: dialogue branches correctly from conditions and player choices persist.
+
+### ST3 — Mission lifecycle
+- Implement available, active, completed and failed states.
+- Add objective tracking, world-location references and outcome application.
+
+Acceptance: missions use actual world locations, survive region unload/reload and apply outcomes once.
+
+### ST4 — Relationships and journal
+- Integrate trust, respect, affection, fear and obligation through the Characters module contract.
+- Add story journal and history presentation.
+
+Acceptance: significant interactions change the correct relationship dimensions and are visible in the journal where appropriate.
+
+### ST5 — First origin story slice
+- Build trading-town opening first.
+- Add agricultural and royal-town openings.
+- Add important NPCs, dialogue scenes, missions and meaningful decision points.
+
+Acceptance: each town has a distinct opening and transitions into the same persistent sandbox world.
+
+### ST6 — Persistence and validation
+- Add story state to versioned saves.
+- Add migration, validation and applied-outcome protection.
+- Test save/load and region lifecycle.
+
+Acceptance: origin, choices, relationships, missions and outcomes restore correctly after restart.
+
+### ST7 — Narrative QA and Android polish
+- Verify alternate paths, missing content behavior, subtitles, touch input and long sessions.
+- Profile dialogue and journal UI on representative Android devices.
+
+Acceptance: no blocking narrative progression defects, duplicate outcomes or story-state loss.
+
+### Dependency guidance
+
+ST0 can begin during M0 documentation and project setup. ST1 depends on character creation and origin data contracts. ST2 and ST3 can proceed after core identity and event contracts are stable. ST4 depends on the Characters module contract. ST5 depends on NPC, dialogue and mission foundations. ST6 depends on Persistence schema foundations. ST7 follows integration.
+
+The story vertical slice is an additional content target; it does not silently increase the initial combat prototype's army or world scale targets.
+
+## 13. Story-system definition of done
+
+A story feature is complete only when its content validates, state transitions are tested, outcomes are idempotent, relevant module boundaries are respected, save/load behavior is verified, region streaming does not erase narrative state and Android interaction is usable.
